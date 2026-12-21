@@ -22,10 +22,14 @@ npm run test:site -- https://melin.github.io/datatunnel-website/
 
 ## 更新与归档
 
-- 网站独立保存 Markdown 和主题。产品仓库仍保留随代码校验的文档。更新开发版时修改 `versions.json` 中的源码提交，运行 `node scripts/import.mjs ../datatunnel`。该命令会覆盖同名页面，先提交网站编辑，再审查差异并处理已移除的页面。构建不依赖产品仓库。
-- 导入范围仅限产品手册，不包括规划、规格和测试记录。连接器源码和示例链接固定到对应提交。不要引入真实凭据或环境专用配置。
-- 在 `history/版本号/` 保存归档页，沿用开发版相对路径。在清单中加入版本号、名称、来源提交与提示。所有版本共享主题。建议在稳定版发布后再修改 `defaultVersion`。
-- 主分支 `main` 存放源码。审查并提交后执行 `npm run build:versions`，仅将 `site/datatunnel-website/` 的内容（包含 .nojekyll）发布到 `gh-pages` 根目录。GitHub Pages 采用分支发布。每次发布保留历史，使用普通快进推送。回退可在发布分支撤销对应提交。
-- 发布后执行公网回归，检查页面、中文搜索、版本切换、移动目录与宽表。每次提交在标题与 Refs 中关联产品需求 ID。
+本站的 docs 是唯一开发版手册。手写内容直接通过网站 PR 修改。产品示例与连接器参数由 [产品生成器](https://github.com/melin/datatunnel/tree/master/dev/docs) 同步，复核生成块和来源提交后再合并。产品仓库通过 manual.lock 固定审核过的网站提交。
+
+经版本冻结授权后，从干净的 main 创建分支，执行 `npm run freeze -- 5.0 产品完整提交号`。版本号须尚不存在，提交须与 versions.json 中 main 的 revision 一致。检查开发版提示、链接、版本声明和归档差异后再提交。切换推荐版单独修改 defaultVersion。已有历史内容不允许覆盖。所有版本共用主题并独立检索。
+
+## 验证及部署
+
+PR 与 main 运行 `npm test`、多版本构建、`python3 scripts/links.py` 和无头浏览器回归。Python 仅用于维护检查，读者无需安装。PR 只读，不能部署。提交须含需求编号和 Refs。
+
+当前保留 gh-pages 分支发布。启用自动部署需要单独授权，在 Pages 设置中选择 GitHub Actions，限制 github-pages 环境只允许 main，配置仓库变量 DT_PAGES_ENABLED=true。此后 main 推送或在 main 手动触发 Manual 将部署同一份已验证产物。失败时保留旧站，必要时关闭变量并通过回退 PR 重新构建。发布后使用上面的公网命令验证。
 
 文档来源见 [版本清单](versions.json)，许可见 [LICENSE](LICENSE)。

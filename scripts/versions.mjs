@@ -4,7 +4,7 @@ import {resolve,dirname,join} from 'node:path'
 import {tmpdir} from 'node:os'
 const manifest=JSON.parse(readFileSync('versions.json'))
 const {base,defaultVersion,versions}=manifest
-if(base!=='/datatunnel-website/' || !versions.some(v=>v.id===defaultVersion)
+if(!versions.some(v=>v.id==='main') || base!=='/datatunnel-website/' || !versions.some(v=>v.id===defaultVersion)
  || versions.some(v=>! /^(main|\d+\.\d+)$/.test(v.id)||! /^[a-f0-9]{40}$/.test(v.revision))
  || new Set(versions.map(v=>v.id)).size!==versions.length) throw Error('版本清单无效')
 const temp=mkdtempSync(join(tmpdir(),'dt-manual-'))
@@ -16,7 +16,7 @@ try{
   const out=join(site,v.id)
   cpSync(v.id==='main'?'docs':'history/'+v.id,docs,{recursive:true,filter:p=>!p.endsWith('/.vitepress')})
   cpSync('docs/.vitepress',join(docs,'.vitepress'),{recursive:true,filter:p=>!/(cache|dist)$/.test(p)})
-  cpSync('docs/public',join(docs,'public'),{recursive:true})
+  if(!existsSync(join(docs,'public'))) cpSync('docs/public',join(docs,'public'),{recursive:true})
   for(const file of ['versions.json','package.json'])cpSync(file,join(dir,file))
   symlinkSync(resolve('node_modules'),join(dir,'node_modules'),'dir')
   execFileSync(resolve('node_modules/.bin/vitepress'),['build','docs','--outDir',out],{

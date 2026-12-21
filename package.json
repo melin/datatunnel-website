@@ -7,7 +7,9 @@
     "build": "vitepress build docs",
     "build:versions": "node scripts/versions.mjs",
     "preview": "vitepress preview docs",
-    "test:site": "node scripts/smoke.mjs"
+    "test:site": "node scripts/smoke.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "freeze": "node scripts/archive.mjs freeze"
   },
   "devDependencies": {
     "vitepress": "1.6.4",
