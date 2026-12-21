@@ -1,0 +1,18 @@
+:root{--vp-c-brand-1:#006963;--vp-c-brand-2:#087872;--vp-c-brand-3:#006963;--vp-c-brand-soft:#00958512;--vp-font-family-base:Inter,"PingFang SC","Microsoft Yahei",sans-serif}
+.dark{--vp-c-brand-1:#69dfc9;--vp-c-brand-2:#78f4ce;--vp-c-brand-soft:#44dfbf1a}
+.manual-note{margin-bottom:24px;padding:10px 15px;font-size:13px;line-height:1.7;background:var(--vp-c-brand-soft);border-left:3px solid var(--vp-c-brand-1);border-radius:0 8px 8px 0}
+.vp-doc :is(td,th){min-width:6em;max-width:32em;overflow-wrap:anywhere}
+.vp-doc :is(p,li,a){overflow-wrap:anywhere}
+.vp-doc th{white-space:nowrap}
+.vp-doc table{overscroll-behavior-x:contain}
+.vp-doc h1{letter-spacing:-.02em}
+.vp-doc h1+p{font-size:14px;color:var(--vp-c-text-2)}
+.vp-doc h1+p a{text-decoration:none}
+@media(max-width:600px){.vp-doc h1{font-size:25px}.VPNavBarTitle .title{font-size:15px}.VPNavBarTitle .logo{margin-right:5px}.VPNavBar .container{padding:0}.VPNavBar .wrapper{padding:0 12px}.VPNavBarSearch{padding-left:0!important}.VPNavBar .content-body{gap:0}}
+@media(max-width:360px){.VPNavBarTitle .logo{display:none}}
+@media(min-width:768px) and (max-width:1150px){
+  .VPNavBar .VPNavBarSearch{padding-left:6px!important}
+  .VPNavBar .DocSearch-Button-Keys,.VPNavBar .DocSearch-Button-Placeholder{display:none!important}
+  .VPNavBar .DocSearch-Button{width:36px!important;padding:0!important;justify-content:center}
+  .VPNavBar .VPNavBarMenuLink{padding:0 7px}
+}
