@@ -1,1 +1,0 @@
-import{_ as a,o as i,c as n,ag as e}from"./chunks/framework.CCwIVo-c.js";const o=JSON.parse('{"title":"SINK 写入","description":"","frontmatter":{},"headers":[],"relativePath":"sql/sink.md","filePath":"sql/sink.md"}'),l={name:"sql/sink.md"};function t(h,s,p,k,r,d){return i(),n("div",null,[...s[0]||(s[0]=[e("",11)])])}const c=a(l,[["render",t]]);export{o as __pageData,c as default};
