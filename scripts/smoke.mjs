@@ -10,12 +10,12 @@ try {
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
- page.setDefaultTimeout(15000)
+ page.setDefaultTimeout(url.startsWith('https:') ? 60000 : 15000)
  const menu=page.getByLabel('切换文档版本')
  const search=page.getByRole('button',{name:'搜索文档'})
  async function open(path) {
    await page.goto(url+path,{waitUntil:'load',timeout:60000})
-   await menu.waitFor()
+   await page.locator('.manual-select select:enabled').waitFor()
    await page.locator('.vp-doc h1').first().waitFor()
  }
  async function query(text,target) {

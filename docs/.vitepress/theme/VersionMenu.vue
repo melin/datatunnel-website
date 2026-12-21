@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { ref, onMounted } from 'vue'
 import { useData } from 'vitepress'
 const { theme } = useData()
+const ready = ref(false)
+onMounted(() => { ready.value = true })
 async function change(event: Event) {
   const input = event.target as HTMLSelectElement
   const { root, current } = theme.value.manual
@@ -22,7 +25,7 @@ async function change(event: Event) {
 </script>
 <template>
   <label class="manual-select">
-    <select aria-label="切换文档版本" :value="theme.manual.current.id" @change="change">
+    <select :disabled="!ready" aria-label="切换文档版本" :value="theme.manual.current.id" @change="change">
       <option v-for="v in theme.manual.versions" :key="v.id" :value="v.id">{{ v.label }}</option>
     </select>
   </label>
