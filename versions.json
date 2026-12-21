@@ -1,0 +1,8 @@
+{
+  "base": "/datatunnel-website/",
+  "defaultVersion": "main",
+  "versions": [
+    {"id":"main","label":"5.0 开发版","revision":"4f07b24aa15ff070546bda3cedbc3118adfb6b86","notice":"5.0.0-SNAPSHOT 尚未正式发布，构件与文档请使用同一提交。"},
+    {"id":"3.5","label":"3.5 历史版","revision":"340a22d634f1a0db58933cf13976cbcdcc2d2fb5","notice":"仅收录 DataTunnel 3.5 的构建、部署与 JDBC 参考。使用 5.0 的 Spark 3.5 运行线请切换至开发版。"}
+  ]
+}

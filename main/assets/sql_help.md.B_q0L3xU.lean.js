@@ -1,0 +1,1 @@
+import{_ as e,o as t,c as s,ag as l}from"./chunks/framework.CCwIVo-c.js";const b=JSON.parse('{"title":"HELP 查询","description":"","frontmatter":{},"headers":[],"relativePath":"sql/help.md","filePath":"sql/help.md"}'),i={name:"sql/help.md"};function n(r,a,h,p,o,d){return t(),s("div",null,[...a[0]||(a[0]=[l("",11)])])}const u=e(i,[["render",n]]);export{b as __pageData,u as default};

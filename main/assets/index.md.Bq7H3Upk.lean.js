@@ -1,0 +1,1 @@
+import{_ as a,o as l,c as t,ag as i}from"./chunks/framework.CCwIVo-c.js";const u=JSON.parse('{"title":"DataTunnel 用户手册","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),r={name:"index.md"};function h(n,e,s,o,m,f){return l(),t("div",null,[...e[0]||(e[0]=[i("",22)])])}const p=a(r,[["render",h]]);export{u as __pageData,p as default};
