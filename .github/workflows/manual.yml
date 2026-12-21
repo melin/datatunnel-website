@@ -1,0 +1,64 @@
+name: Manual
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Protect previously frozen versions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            node scripts/archive.mjs check "$BASE"
+          fi
+      - run: npm test
+      - run: npm run build:versions
+      - run: python3 scripts/links.py
+      - name: Test Chinese search, navigation and responsive layouts
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          test -x "$CHROMIUM_PATH"
+          python3 -m http.server 48118 --bind 127.0.0.1 -d site >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:48118/datatunnel-website/ >/dev/null
+          npm run test:site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DT_PAGES_ENABLED == 'true'
+        with:
+          path: site/datatunnel-website
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DT_PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency: manual-pages
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Reject stale builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - uses: actions/deploy-pages@v4
+        id: pages

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:48118/datatunnel-website/'
@@ -29,7 +30,13 @@ try {
    await page.locator('.search-input').waitFor({state:'hidden'})
  }
  await open('')
- assert.equal(page.url(),url+'main/')
+ const {defaultVersion,versions}=JSON.parse(readFileSync('versions.json'))
+ assert.equal(page.url(),url+defaultVersion+'/')
+ for (const version of versions) {
+   await open(version.id+'/')
+   assert.equal(await menu.inputValue(),version.id)
+ }
+ await open('main/')
  await query('故障排查','troubleshooting')
  await menu.selectOption('3.5')
  await page.waitForURL(url+'3.5/')
