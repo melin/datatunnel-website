@@ -1,6 +1,6 @@
 # SOURCE 读取
 
-[DataTunnel](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/README.md) › [手册](../index.md) › SOURCE 读取
+[DataTunnel](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/README.md) › [手册](../index.md) › SOURCE 读取
 
 在 Connector SQL 中指定已注册读方向。表名、路径或查询按插件选择。columns 控制投影。
 
@@ -10,7 +10,7 @@
 SOURCE('服务') OPTIONS (键 = 值,...)
 ```
 
-## [示例](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/examples/sql/mysql/source.sql)
+## [示例](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/examples/sql/mysql/source.sql)
 
 <!-- GENERATED:examples/sql/mysql/source.sql:BEGIN -->
 ```sql
@@ -24,7 +24,9 @@ SOURCE('mysql') OPTIONS (
     columns = ['id', 'amount']
 )
 
-SINK('log') OPTIONS (numRows = 10)
+SINK('log') OPTIONS (
+    numRows = 10
+)
 ```
 <!-- GENERATED:examples/sql/mysql/source.sql:END -->
 

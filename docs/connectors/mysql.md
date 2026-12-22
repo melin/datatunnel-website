@@ -1,6 +1,6 @@
 # MySQL
 
-[DataTunnel](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/README.md) › [手册](../index.md) › MySQL
+[DataTunnel](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/README.md) › [手册](../index.md) › MySQL
 
 ## 简介
 
@@ -20,7 +20,7 @@ source / sink
 
 ## 安装
 
-服务名 `mysql`，模块 [jdbc](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/connectors/jdbc/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
+服务名 `mysql`，模块 [jdbc](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/connectors/jdbc/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
 
 ## 依赖
 
@@ -37,7 +37,7 @@ source / sink
 
 ### SOURCE · jdbc
 
-[JdbcDataTunnelSourceOption](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSourceOption.java)
+[JdbcDataTunnelSourceOption](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSourceOption.java)
 
 | 参数 | 类型 | 校验 | 初值 | 取值与用途 |
 | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ source / sink
 
 ### SINK · jdbc
 
-[JdbcDataTunnelSinkOption](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSinkOption.java)
+[JdbcDataTunnelSinkOption](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSinkOption.java)
 
 | 参数 | 类型 | 校验 | 初值 | 取值与用途 |
 | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ source / sink
 
 使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
 
-### [读取示例](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/examples/sql/mysql/source.sql)
+### [读取示例](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/examples/sql/mysql/source.sql)
 
 <!-- GENERATED:examples/sql/mysql/source.sql:BEGIN -->
 ```sql
@@ -118,11 +118,13 @@ SOURCE('mysql') OPTIONS (
     columns = ['id', 'amount']
 )
 
-SINK('log') OPTIONS (numRows = 10)
+SINK('log') OPTIONS (
+    numRows = 10
+)
 ```
 <!-- GENERATED:examples/sql/mysql/source.sql:END -->
 
-### [写入示例](https://github.com/melin/datatunnel/blob/4f07b24aa15ff070546bda3cedbc3118adfb6b86/examples/sql/mysql/sink.sql)
+### [写入示例](https://github.com/melin/datatunnel/blob/eb1afe6c8d8f84789135eb4fa9376d2fbc276503/examples/sql/mysql/sink.sql)
 
 <!-- GENERATED:examples/sql/mysql/sink.sql:BEGIN -->
 ```sql
